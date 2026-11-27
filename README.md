@@ -31,4 +31,5 @@ POST JSON: `{"solicitante":"Ana","descricao":"Falha","categoria":"REDE","priorid
 Os testes não devem ser editados pelos estudantes. O workflow executa Maven e Playwright em jobs independentes. A validação completa exige ambos verdes. A revisão de usabilidade e CSS também é manual.
 
 ## Para o professor
-Opcionalmente publique a versão de referência via Dockerfile no Coolify (porta 8080). Não é necessário para a aula. Não compartilhe o gabarito com os estudantes antes da atividade.
+Opcionalmente publique a versão de referência via Dockerfile no Coolify (porta 8080). Não é necessário para a aula. Não compartilhe o gabarito com os estudantes antes da atividade. 
+
