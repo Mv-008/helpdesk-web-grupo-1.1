@@ -10,8 +10,18 @@ const json=(method,data)=>({method,headers:{"Content-Type":"application/json"},b
 function mensagem(texto){$("mensagem").textContent=texto;}
 async function criar(evento){
  evento.preventDefault();
- // TODO 1: Valide solicitante, descrição, categoria e prioridade no controller. Use service.criar(c) e retorne 201. No JS use FormData, json("POST",dados), api e atualizarTela.
- mensagem("Funcionalidade pendente.");
+ const form=evento.target;
+ const dados=Object.fromEntries(new FormData(form));
+ try {
+  await api("/api/chamados",json("POST",dados));
+  form.reset();
+  mensagem("Chamado aberto com sucesso.");
+  $("filtro").value="";
+  await atualizarTela();
+ } catch(e) {
+  mensagem(e.message);
+ }
+}
 }
 async function listar(){
  const status=$("filtro").value;
